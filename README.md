@@ -6,7 +6,7 @@ Interactive browser-based PID controller experiments. **Balance Lab** is the new
 
 - **Balance Lab:** open [index.html](index.html) locally in a modern browser (download the raw file, then open it). No installation or build step.
 - **Original:** open [web pid final commit.html](web%20pid%20final%20commit.html) locally.
-- **GitHub Pages:** the intended site is https://shritankomm.github.io/WebPID/ . Repository owner: Settings → Pages → Deploy from a branch → main, /(root) → Save. Wait for the Pages deployment. Once configured, the original is accessible at https://shritankomm.github.io/WebPID/web%20pid%20final%20commit.html . Do not assume Pages is deployed until its status is green.
+- **GitHub Pages:** https://shritankomm.github.io/WebPID/ (enabled and browser-verified). Original: https://shritankomm.github.io/WebPID/web%20pid%20final%20commit.html .
 
 ## Balance Lab
 
@@ -20,7 +20,11 @@ The side view represents two coaxial wheels and an inverted pendulum. Adjust Kp,
 
 ## Classroom experiment
 
-Select a robot profile; reset and apply a repeatable push approximately two seconds into the trial. Compare tuned PID to proportional only, and repeat with the other profile. Export measured data; compare peak pitch and recovery, explaining why the same gain values may behave differently. In a real robot, use a verified motor driver, IMU, power and safety cutoff; simulation gains are not directly transferable.
+Select a robot profile and run a **Controlled Classroom Trial**: 12 seconds with a fixed push at 2 seconds, the same initial lean, zero speed setpoint and sensor noise off. Results are retained across resets. Use the pitch/error graph switch for absolute pitch versus target tracking error. Compare tuned PID to proportional only, and repeat with the other profile. Export measured data; compare peak pitch and recovery, explaining why the same gain values may behave differently. In a real robot, use a verified motor driver, IMU, power and safety cutoff; simulation gains are not directly transferable.
+
+## Arduino teaching draft
+
+[classroom/BalanceLab/BalanceLab.ino](classroom/BalanceLab/BalanceLab.ino) is a provisional Uno/Nano + MPU6050 + DRV8833 sketch with a clearly marked Kp/Ki/Kd tuning zone. Motors are disabled by default; never enable or use with students until actual hardware, polarity, voltage/current ratings, safety cutoff, and bench testing are verified by the instructor. Simulation force gains are not motor-PWM gains. The sketch has not been compiled on an Arduino toolchain or hardware-tested.
 
 ## Model
 
@@ -28,7 +32,7 @@ The planar cart–pendulum approximation integrates base displacement/velocity a
 
 ## Development notes
 
-December 2026: new implementation committed as a standalone root index; prior file retained exactly. Automated numerical integration checks on both profiles at 0.25 m/s for 60 seconds under signed impulses passed with the tuned PID gains (40, 4, 5); P-only and no-control cases triggered the simulated fall cutoff. Browser and real hardware verification remain separate tasks.
+December 2026: new implementation committed as a standalone root index; prior file retained exactly. Automated numerical integration checks on both profiles at 0.25 m/s for 60 seconds under signed impulses passed with the tuned PID gains (40, 4, 5); P-only and no-control cases triggered the simulated fall cutoff. Browser verification now confirms tuned PID completed 12 s with 6.1° peak, 2.66 s recovery, and 1.8% mean motor effort; P-only completed but did not recover (29.7° peak, 74.5% effort). These are simulated results only.
 
 ### Future ideas (not implemented)
 
