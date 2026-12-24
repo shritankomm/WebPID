@@ -44,6 +44,10 @@ The planar cart–pendulum approximation integrates base displacement/velocity a
 
 December 2026: new implementation committed as a standalone root index; prior file retained exactly. Automated numerical integration checks on both profiles at 0.25 m/s for 60 seconds under signed impulses passed with the tuned PID gains (40, 4, 5); P-only and no-control cases triggered the simulated fall cutoff. Browser verification now confirms tuned PID completed 12 s with 6.1° peak, 2.66 s recovery, and 1.8% mean motor effort; P-only completed but did not recover (29.7° peak, 74.5% effort). These are simulated results only.
 
+### Reproduce the numeric regression checks
+
+Clone the repository and run `node tests/physics.test.cjs` from its root (no npm dependencies). The test executes the actual DOM-independent model in `index.html` and verifies nominal balancing, zero gains falling, gust, wind, shift, weave, seeded auto disturbances, active P/I/D contributions, and both robot profiles in signed 60-second forward-motion trials. Run it before changing the physics layer. It does not replace a browser accessibility/mobile test or physical hardware validation.
+
 ### Future ideas (not implemented)
 
 - Optional 3D rendering/view of the same **2D physics** model, with orbit camera, two individually drawn wheels and labeled IMU axes; keep the 2D view as the default/offline fallback.
