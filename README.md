@@ -10,13 +10,23 @@ Interactive browser-based PID controller experiments. **Balance Lab** is the new
 
 ## Balance Lab
 
-The side view represents two coaxial wheels and an inverted pendulum. Adjust Kp, Ki, Kd; change robot configuration; apply an identical push in either direction; turn on constant torque bias or repeatable sensor noise. The optional speed feedback loop sets a bounded pitch target; the angle PID drives the axle to stabilize the body. Turn it off to experiment with angle-only feedback (position and speed may drift).
+The side view represents two coaxial wheels and an inverted pendulum. Adjust Kp, Ki, Kd; change robot configuration; apply a gust in either direction, automatic repeatable gusts, constant wind torque or repeatable sensor noise. Shift and Weave change the pitch reference for step and periodic tracking experiments. The optional speed feedback loop sets a bounded pitch target; the angle PID drives the axle to stabilize the body. Turn it off to experiment with angle-only feedback (position and speed may drift).
 
 - Fixed 200 Hz physics integration, bounded motor force and integral anti-windup.
 - Angle, target, error, wheel velocity, normalized motor command, P/I/D terms, trace and CSV export.
 - Identical 4-degree initial tilt on reset; explicit fall cutoff and reset before restart.
 - Presets: tuned PID, proportional only, PD and no control. Test in simulation before applying any gains to hardware.
 - Accessible numeric gain inputs, textual states and recent data table. Responsive layout; no external dependencies in Balance Lab.
+
+### Version 2.2 disturbances and layout
+
+- **Auto Disturb:** seeded random timed pushes; reset restarts the same disturbance sequence.
+- **Gust left/right:** brief signed external body torque.
+- **Wind:** sustained external torque; compare P-only and PID behavior.
+- **Shift / Weave:** step / sinusoidal reference challenges, not physical forces.
+- **Clear:** remove disturbances and reference challenges. Standard run/reset and gain controls are visible together; optional motion controls are expandable.
+
+Numerical checks passed for all disturbance modes, the no-control fall, and the unchanged controlled trial. Published desktop layout was tested; mobile layout remains to be verified.
 
 ## Classroom experiment
 
